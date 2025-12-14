@@ -8,12 +8,111 @@
     tools:context=".MainActivity">
 
     <TextView
+        android:id="@+id/tvMainMenu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
+        android:text="Menú Principal"
+        android:textSize="23sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/layoutCabecera"
+        android:layout_margin="80dp" />
+
+    <Button
+        android:id="@+id/btnGestionActividades"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Gestión Actividades"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/tvMainMenu"
+        app:layout_constraintBottom_toTopOf="@+id/btnTecnicaEnfoque"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="50dp"
+        />
+
+    <Button
+        android:id="@+id/btnTecnicaEnfoque"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Técnicas de Enfoque"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btnGestionActividades"
+        app:layout_constraintBottom_toTopOf="@+id/btnControlHidratacion"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="20dp"
+        />
+
+    <Button
+        android:id="@+id/btnControlHidratacion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Control de Hidratación"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btnTecnicaEnfoque"
+        app:layout_constraintBottom_toTopOf="@+id/btnSostenibilidad"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="20dp"
+        />
+
+    <Button
+        android:id="@+id/btnSostenibilidad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sostenibilidad"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btnControlHidratacion"
+        app:layout_constraintBottom_toTopOf="@+id/btnJuego"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_margin="20dp"
+        />
+
+    <Button
+        android:id="@+id/btnJuego"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Juego de Memoria"
+        android:textSize="20sp"
+        app:layout_constraintTop_toBottomOf="@+id/btnSostenibilidad"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_margin="20dp"
+
+        />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutCabecera"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="#FF9800"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FocusFlow"
+            android:textSize="40sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
