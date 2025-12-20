@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="indigo">#1A237E</color>
+    <color name="bgEliminar">#C62828</color>
+    <color name="ambar">#F9A825</color>
+    <color name="background">#F5F5F5</color>
+    <color name="letraMenus">#F5F5F5</color>
+    <color name="toolbar">#002147</color>
 </resources>
