@@ -1,5 +1,6 @@
 package com.grupo2.focusflow.controlador;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.grupo2.focusflow.MostrarActividadActivity;
 import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
@@ -75,7 +77,17 @@ public class ActividadAdapter extends RecyclerView.Adapter<ActividadAdapter.Acti
         }
 
         // Aquí programarás los eventos de clic más adelante
-        holder.btnDetails.setOnClickListener(v -> { /* Ir a pantalla Detalles */ });
+        holder.btnDetails.setOnClickListener(v -> {
+            Intent intent  = new Intent(v.getContext(), MostrarActividadActivity.class);
+
+            // enviamos el objeto actividad
+            intent.putExtra("ACTIVIDAD", actividad);
+
+            // iniciar proxima pantalla
+            v.getContext().startActivity(intent);
+        });
+
+
     }
 
     @Override

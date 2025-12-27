@@ -1,5 +1,7 @@
 package com.grupo2.focusflow.modelo.gestoractividad.actividad.enums;
 
-public enum Prioridad {
+import java.io.Serializable;
+
+public enum Prioridad implements Serializable {
     ALTA, MEDIA, BAJA
 }

@@ -1,5 +1,7 @@
 package com.grupo2.focusflow.modelo.gestoractividad.actividad.enums;
 
-public enum TipoActividad {
+import java.io.Serializable;
+
+public enum TipoActividad implements Serializable {
     PERSONAL, TAREA, EXAMEN, PROYECTO
 }
