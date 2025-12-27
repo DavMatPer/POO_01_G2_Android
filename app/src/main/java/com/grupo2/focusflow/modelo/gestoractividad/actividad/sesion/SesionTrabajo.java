@@ -2,9 +2,10 @@ package com.grupo2.focusflow.modelo.gestoractividad.actividad.sesion;
 
 import com.grupo2.focusflow.utils.Utils;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class SesionTrabajo {
+public class SesionTrabajo implements Serializable {
     private LocalDate fecha;
     private String tecnica;
     private int minutosTrabajados;

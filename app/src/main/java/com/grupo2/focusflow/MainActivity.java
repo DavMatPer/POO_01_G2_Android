@@ -3,7 +3,6 @@ package com.grupo2.focusflow;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -25,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
         btnGestionActividades.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent menuActividades = new Intent(MainActivity.this, GestorActividadesActivity.class);
+                Intent menuActividades = new Intent(MainActivity.this, GestionActividadesActivity.class);
                 startActivity(menuActividades);
             }
         });

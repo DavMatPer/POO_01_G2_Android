@@ -3,9 +3,14 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="indigo">#1A237E</color>
-    <color name="bgEliminar">#C62828</color>
+    <color name="rojo">#C62828</color>
     <color name="ambar">#F9A825</color>
     <color name="background">#F5F5F5</color>
-    <color name="letraMenus">#F5F5F5</color>
+    <color name="letraMenus">#FF000000</color>
     <color name="toolbar">#002147</color>
+    <color name="verde">#008000</color>
+    <color name="azulPomodoro">#0000CD</color>
+    <color name="azulDeepwork">#00FFEF</color>
+    <color name="azulAñadirActividad">#305CDE</color>
+    <color name="bgItemActividad">#FFF3E7</color>
 </resources>

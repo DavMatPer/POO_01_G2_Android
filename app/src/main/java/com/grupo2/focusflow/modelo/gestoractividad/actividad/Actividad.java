@@ -4,9 +4,10 @@ import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.Estado;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.Prioridad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.TipoActividad;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public abstract class Actividad {
+public abstract class Actividad implements Serializable {
     protected TipoActividad tipo;  //atributo abastracto
     protected String nombre;
     protected Prioridad prioridad;  // Prioridad de la tarea

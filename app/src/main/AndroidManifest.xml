@@ -12,7 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FocusFlow">
         <activity
-            android:name=".GestorActividadesActivity"
+            android:name=".MostrarActividadActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GestionActividadesActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"

@@ -13,4 +13,12 @@
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textAlignment">center</item>
     </style>
+
+    <style name="actividad_item" parent="CardView">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="buton_actividad_item" parent="Widget.AppCompat.Button">
+        <item name="cornerRadius">8dp</item>
+    </style>
 </resources>

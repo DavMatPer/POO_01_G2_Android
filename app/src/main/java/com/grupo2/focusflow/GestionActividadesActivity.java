@@ -12,8 +12,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-public class GestorActividadesActivity extends AppCompatActivity {
+import com.grupo2.focusflow.controlador.ActividadAdapter;
+import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;
+
+public class GestionActividadesActivity extends AppCompatActivity {
+
+    private RecyclerView recyclerView;
+    private ActividadAdapter adapter;
+    private GestorActividades gestor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,23 +30,19 @@ public class GestorActividadesActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_gestor_actividades);
 
-        EditText etPrueba = findViewById(R.id.etPrueba);
-        Button btnPrueba = findViewById(R.id.btnPrueba);
-        btnPrueba.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String prueba = etPrueba.getText().toString();
+        // obtener el gestor
+        gestor = GestorActividades.getInstance(this);
 
-                if (!prueba.isEmpty()) {
-                    TextView tvMostrar = findViewById(R.id.tvMostrar);
+        // configurar el recycler view
+        recyclerView = findViewById(R.id.rcActividades);
+        recyclerView.setLayoutManager( new LinearLayoutManager(this));
 
-                    tvMostrar.setText(String.format("Prueba enviada: %s", prueba));
+        // crear el adaptador y pasarle la lista de actividades
+        adapter = new ActividadAdapter(gestor.getListaActividades());
 
-                } else {
-                    Log.i("David", "Botón presionado: No se ha ingesado texto" );
-                }
-            }
-        });
+        // conectar el adapter al recycler view
+        recyclerView.setAdapter(adapter);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
