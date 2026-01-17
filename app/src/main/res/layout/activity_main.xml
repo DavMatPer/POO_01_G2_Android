@@ -1,105 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
-    android:background="@color/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="16dp"
+    android:background="#F1F8E9"
     tools:context=".MainActivity">
 
     <TextView
-        android:id="@+id/tvMainMenu"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="80dp"
-        android:text="Menú Principal"
-        android:textColor="@color/black"
-        android:textSize="23sp"
+        android:text="FocusFlow"
+        android:textSize="34sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cabecera" />
+        android:textColor="#2E7D32"
+        android:layout_marginTop="48dp"/>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvMainMenu">
+        android:text="Tu centro de control"
+        android:textSize="18sp"
+        android:textColor="#616161"
+        android:layout_marginBottom="48dp"/>
 
-        <Button
-            android:id="@+id/btnGestionActividades"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
-            android:text="Gestión Actividades"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toTopOf="@+id/btnControlHidratacion"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="parent" />
-
-
-        <Button
-            android:id="@+id/btnControlHidratacion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Control de Hidratación"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toTopOf="@+id/btnSostenibilidad"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnGestionActividades" />
-
-        <Button
-            android:id="@+id/btnSostenibilidad"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="20dp"
-            android:text="Sostenibilidad"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toTopOf="@+id/btnJuego"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnControlHidratacion" />
-
-        <Button
-            android:id="@+id/btnJuego"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="20dp"
-            android:text="Juego de Memoria"
-            android:textSize="20sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/btnSostenibilidad"
-
-            />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/cabecera"
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:background="@color/indigo">
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Actividades"
-            android:layout_gravity="center"
-            android:textAppearance="@style/letraMenu" />
+            android:orientation="vertical"
+            android:padding="24dp">
 
-    </androidx.appcompat.widget.Toolbar>
+            <Button
+                android:id="@+id/btnGestionActividades"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Gestión Actividades"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:backgroundTint="#4CAF50"
+                android:layout_marginBottom="16dp"/>
 
+            <Button
+                android:id="@+id/btnControlHidratacion"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Control de Hidratación"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:backgroundTint="#4CAF50"
+                android:layout_marginBottom="16dp"/>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <Button
+                android:id="@+id/btnSostenibilidad"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Sostenibilidad"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:backgroundTint="#4CAF50"
+                android:layout_marginBottom="16dp"/>
+
+            <Button
+                android:id="@+id/btnJuego"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Juego de Memoria"
+                android:textColor="@android:color/white"
+                android:textSize="16sp"
+                android:backgroundTint="#4CAF50"/>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>

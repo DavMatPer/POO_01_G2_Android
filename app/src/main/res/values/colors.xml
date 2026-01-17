@@ -18,4 +18,20 @@
     <color name="reloj">#0D47A1</color>
     <color name="celeste">#51D1F6</color>
     <color name="celeste_oscuro">#2271B3</color>
+    <!-- Fondo general -->
+    <color name="bg_screen">#F4F6FA</color>
+
+    <!-- Color principal -->
+    <color name="primary">#1E62D0</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#1F2937</color>
+    <color name="text_secondary">#6B7280</color>
+
+    <!-- Componentes UI -->
+    <color name="progress_track">#DCE6F5</color>
+    <color name="record_bg">#DCEBFF</color>
+
+    <!-- Botón verde -->
+    <color name="btn_green">#15803D</color>
 </resources>

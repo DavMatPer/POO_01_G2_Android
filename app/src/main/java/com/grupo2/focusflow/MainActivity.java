@@ -14,28 +14,64 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
+    private Button btnGestionActividades, btnJuego, btnControlHidratacion, btnSostenibilidad;
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        Button btnGestionActividades = findViewById(R.id.btnGestionActividades);
-        btnGestionActividades.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent menuActividades = new Intent(MainActivity.this, GestionActividadesActivity.class);
-                startActivity(menuActividades);
-            }
-        });
+        inicializarComponentes();
+        configurarListeners();
 
-        // btnGestionActividades.setOnClickListener() ;
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
+
+    }
+
+
+    private void inicializarComponentes() {
+        btnGestionActividades = findViewById(R.id.btnGestionActividades);
+        btnJuego = findViewById(R.id.btnJuego);
+        btnControlHidratacion = findViewById(R.id.btnControlHidratacion);
+        btnSostenibilidad = findViewById(R.id.btnSostenibilidad);
+    }
+
+    private void configurarListeners() {
+        btnGestionActividades.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                nextActivity(GestionActividadesActivity.class);
+            }
+        });
+
+        btnJuego.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                nextActivity(IniciarJuegoActivity.class);
+            }
+        });
+
+        btnSostenibilidad.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                nextActivity(SostenibilidadActivity.class);
+            }
+        });
+
+        btnControlHidratacion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                nextActivity(ControlHidratacionActivity.class);
+            }
+        });
 
     }
 

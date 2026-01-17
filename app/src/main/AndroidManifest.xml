@@ -38,6 +38,32 @@
         <activity
             android:name=".GestionActividadesActivity"
             android:exported="false" />
+
+
+        <activity
+            android:name=".IniciarJuegoActivity"
+            android:exported="false" />
+
+        <activity android:name=".MemoriaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SostenibilidadActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RegistroSostenibilidadActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ControlHidratacionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MetaActivity"
+            android:exported="false" />
+        <activity android:name=".RegistroHidratacionActivity"
+            android:exported="false" />
+
+
     </application>
 
 </manifest>
