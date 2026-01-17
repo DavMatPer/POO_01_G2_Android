@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButtonToggleGroup;
@@ -46,6 +47,7 @@ public class DeepworkActivity extends AppCompatActivity {
     private long totalDurationInMillis; // Duración total seleccionada para la sesión
     private boolean isTimerRunning = false; // ¿Está el temporizador corriendo?
 
+
     /**
      * Se ejecuta al crear la actividad. Configura la vista inicial y los componentes.
      * @param savedInstanceState Estado previamente guardado.
@@ -64,6 +66,20 @@ public class DeepworkActivity extends AppCompatActivity {
         // Configuración inicial de la UI
         setupInitialUI();
         setupListeners();
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Si el temporizador está corriendo, muestra un mensaje y no hagas nada.
+                if (isTimerRunning ) {
+                    Toast.makeText(DeepworkActivity.this, "El temporizador está activo. Usa 'Finalizar' para salir.", Toast.LENGTH_SHORT).show();
+                    // No se llama a super.onBackPressed() para bloquear la salida.
+                } else {
+                    // Permite salir si el temporizador está pausado o no ha comenzado.
+                    finish();
+                }
+            }
+        });
     }
 
     /**

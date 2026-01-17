@@ -83,56 +83,35 @@ public class Academico extends Actividad {
 
     /**
      * Recalcula el porcentaje de avance basado en el tiempo total de las sesiones
-     * y el tiempo estimado de la actividad.
+     *      * y el tiempo estimado de la actividad.
      */
     private void recalcularAvance(SesionTrabajo sesion) {
         if (tiempoEstimado <= 0) return; // Evitar división por cero
 
-        int timpoTrabajadoAhora = sesion.getMinutosTrabajados();
-        int tiempoTrabajdoAntes = (int) tiempoEstimado * (avance / 100);
+        // 1. Convertir el avance actual (%) a minutos trabajados antes de esta sesión.
+        // Se usa 'double' para evitar la división de enteros (ej: 70 / 100 = 0 en enteros).
+        double tiempoTrabajadoAntes = tiempoEstimado * (avance / 100.0);
 
-        int tiempoTotalTrabajado = tiempoTrabajdoAntes + timpoTrabajadoAhora;
+        // 2. Obtener los minutos de la nueva sesión.
+        int tiempoTrabajadoAhora = sesion.getMinutosTrabajados();
 
+        // 3. Sumar para obtener el tiempo total trabajado.
+        double tiempoTotalTrabajado = tiempoTrabajadoAntes + tiempoTrabajadoAhora;
 
-        // Calculamos el avance y lo limitamos a un máximo de 100
-        setAvance(Math.min(100, (tiempoTotalTrabajado / tiempoEstimado) * 100)) ;
+        // 4. Recalcular el nuevo porcentaje de avance.
+        // Se multiplica por 100.0 para asegurar que la operación se realice con decimales.
+        int nuevoAvance = (int) ((tiempoTotalTrabajado / tiempoEstimado) * 100.0);
+
+        // 5. Asignar el nuevo avance, asegurando que no exceda el 100%.
+        // El método setAvance se encargará de cambiar el estado a COMPLETADA si llega a 100.
+        setAvance(Math.min(100, nuevoAvance));
     }
 
-
-    protected String tablaSesion() {  // para crear el registro de sesione utilizado en toString
-        String titulo = String.format("%s%n HISTORIAL DE GESTIÓN DE TIEMPO %n%S%n", "-".repeat(60), "-".repeat(60));
-        String cabeza = String.format("|%s|%s|%s|%n", Utils.centerString("Fecha Sesión"), Utils.centerString("Técnica Aplicada"), Utils.centerString("Duración (min)"));
-        String separador = String.format("|%s|%s|%s|%n", "-".repeat(30), "-".repeat(30), "-".repeat(30));
-        String mensaje = titulo + cabeza + separador;
-        for (SesionTrabajo sesion : sesiones) {
-
-            mensaje += sesion.toString();
-        }
-        return mensaje;
-    }
 
     // Metodo getter para que devuelva las sesiones
     public ArrayList<SesionTrabajo> getSesiones() {
         return sesiones;
     }
 
-    // Métodos
-    @Override
-    public String toString() {
-        /*
-         * La funcion devuelve los detalles de la actividad.
-         */
-        String mensaje = String.format("Nombre: %s\nTipo: %s\nAsignatura: %s\nPrioridad: %s\nEstado: %s\nFecha límite: %s\nTiempo estimado total: %s horas\nAvance actual: %%%s\nDescripción: %s\n",
-                nombre, tipo, asignatura, prioridad, estado, fechaLimite, tiempoEstimado, avance, descripcion);
-        if (!(lugar.isEmpty())) {
-            mensaje += String.format("Lugar: %s\n", lugar);
-        }
-        if(sesiones.size() > 0){
-            mensaje += tablaSesion();
-        } else {
-            mensaje += "-".repeat(60) + "\n" + "No hay sesiones registradas\n";
-        }
 
-        return mensaje;
-    }
 }

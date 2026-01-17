@@ -165,9 +165,6 @@ public abstract class Actividad implements Serializable {
         this.lugar = lugar;
     }
 
-    // Métodos
-    public abstract String toString();  // instruccion de que las hijas tengan toString
-
 
 
 }

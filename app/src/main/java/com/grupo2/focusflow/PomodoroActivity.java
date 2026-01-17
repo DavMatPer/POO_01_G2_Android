@@ -9,7 +9,9 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.Toolbar;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -64,6 +66,20 @@ public class PomodoroActivity extends AppCompatActivity {
         inicializarComponentes();
         setupInitialUI();
         setupListeners();
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Si el temporizador esta corriendo, muestra un mensaje y no sucede nada más
+                if (isTimerRunning) {
+                    Toast.makeText(PomodoroActivity.this, "El temporizador está activo. Usa los botones para detener la sesión.", Toast.LENGTH_SHORT).show();
+                    // Al no llamar a super.onBackPressed(), bloqueamos la acción de retroceder.
+                } else {
+                    // Si el temporizador no está activo, permite el comportamiento normal.
+                    finish();
+                }
+            }
+        });
     }
 
     /**
@@ -403,4 +419,6 @@ public class PomodoroActivity extends AppCompatActivity {
             countDownTimer.cancel();
         }
     }
+
+
 }

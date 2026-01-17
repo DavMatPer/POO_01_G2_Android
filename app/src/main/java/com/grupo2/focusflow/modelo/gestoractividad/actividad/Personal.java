@@ -64,17 +64,5 @@ public class Personal extends Actividad{
         super.setEstado(Estado.TERMINADO);
     }
 
-    // Métodos
-    @Override
-    public String toString() {
-        /*
-         * La funcion devuelve los datos de la actividad
-         */
-        String mensaje = String.format("Nombre: %s\nTipo: %s\nPrioridad: %s\nEstado: %s\nFecha límite: %s\nTiempo estimado total: %s horas\nAvance actual: %%%s\nDescripción: %s\n",
-                nombre, tipo, prioridad, estado, fechaLimite, tiempoEstimado, avance, descripcion);
-        if (!(lugar.isEmpty())) {
-            mensaje += String.format("Lugar: %s\n", lugar);
-        }
-        return mensaje;
-    }
+
 }
