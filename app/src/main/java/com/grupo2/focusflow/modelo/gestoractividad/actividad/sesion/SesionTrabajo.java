@@ -9,6 +9,7 @@ public class SesionTrabajo implements Serializable {
     private LocalDate fecha;
     private String tecnica;
     private int minutosTrabajados;
+    private static final long serialVersionUID = 4L;
 
     public SesionTrabajo(LocalDate fecha, String tecnica, int minutosTrabajados) {
         this.fecha = fecha;
@@ -28,11 +29,4 @@ public class SesionTrabajo implements Serializable {
         return minutosTrabajados;
     }
 
-    @Override
-    public String toString() {
-        return String.format("|%s|%s|%s|%n",
-                Utils.centerString(fecha),
-                Utils.centerString(tecnica),
-                Utils.centerString(minutosTrabajados));
-    }
 }

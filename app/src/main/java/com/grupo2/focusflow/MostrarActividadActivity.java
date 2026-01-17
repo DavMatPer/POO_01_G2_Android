@@ -1,13 +1,10 @@
 package com.grupo2.focusflow;
 
-import static android.view.View.GONE;
-
 import android.os.Bundle;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -18,29 +15,23 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.grupo2.focusflow.controlador.SesionAdapter;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
-import com.grupo2.focusflow.modelo.gestoractividad.enfoque.TecnicaEnfoque;
+import com.grupo2.focusflow.modelo.gestoractividad.actividad.sesion.SesionTrabajo;
 
-import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
-import java.util.Locale;
+import java.util.ArrayList;
 
-// ... (imports)
 public class MostrarActividadActivity extends AppCompatActivity {
 
-    private DateTimeFormatter formatterModerno = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private SesionAdapter adaptador; // No olvides declarar el adaptador
+    private final DateTimeFormatter formatterModerno = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_mostrar_actividad);
 
-        // 1. Recibir el objeto con validación
         Actividad actividad = (Actividad) getIntent().getSerializableExtra("ACTIVIDAD");
 
         if (actividad != null) {
-            // Forma segura
             View cabecera = findViewById(R.id.cabecera);
             if (cabecera != null) {
                 TextView tvTitulo = cabecera.findViewById(R.id.tvTitulo);
@@ -49,14 +40,12 @@ public class MostrarActividadActivity extends AppCompatActivity {
                 }
             }
 
-
             llenarDatos(actividad);
-            configurarRecyclerView(actividad); // Nueva función para las sesiones
+            configurarRecyclerView(actividad); // Llama a la lógica del RecyclerView
         }
 
         findViewById(R.id.btnVolver).setOnClickListener(v -> finish());
 
-        // Manejo de insets para el diseño EdgeToEdge
         View mainView = findViewById(R.id.main);
         if (mainView != null) {
             ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
@@ -73,32 +62,49 @@ public class MostrarActividadActivity extends AppCompatActivity {
 
         if (act instanceof Academico) {
             configurarFila(R.id.detAsignatura, "Asignatura:", ((Academico) act).getAsignatura());
+        } else {
+            findViewById(R.id.detAsignatura).setVisibility(View.GONE);
         }
 
         configurarFila(R.id.detPrioridad, "Prioridad:", act.getPrioridad().name());
         configurarFila(R.id.detEstado, "Estado:", act.getEstado().name());
 
-        // --- CORRECCIÓN PARA LOCALDATE ---
         if (act.getFechaLimite() != null) {
-            // LocalDate se formatea así:
             String fechaStr = act.getFechaLimite().format(formatterModerno);
             configurarFila(R.id.detFechaLimite, "Fecha Límite:", fechaStr);
         } else {
             configurarFila(R.id.detFechaLimite, "Fecha Límite:", "Sin fecha");
         }
 
-        configurarFila(R.id.detTiempoEstimado, "Tiempo Estimado Total:", act.getTiempoEstimado() + " horas");
+        configurarFila(R.id.detTiempoEstimado, "Tiempo Estimado:", act.getTiempoEstimado() + " min");
         configurarFila(R.id.detAvance, "Avance Actual:", act.getAvance() + "%");
     }
 
     private void configurarRecyclerView(Actividad act) {
-        RecyclerView rvSesiones = findViewById(R.id.rvSesiones);
-        rvSesiones.setLayoutManager(new LinearLayoutManager(this));
+        // Vincula el layout que contiene toda la sección del historial
+        LinearLayout layoutHistorial = findViewById(R.id.layoutHistorial);
 
-        // Aquí deberías obtener las sesiones de la actividad
-        // Por ahora usamos una lista vacía o de prueba para evitar que se vea vacío
-        // adaptador = new SesionAdapter(act.getListaSesiones());
-        // rvSesiones.setAdapter(adaptador);
+        // Comprueba si la actividad es académica y si tiene sesiones
+        if (act instanceof Academico) {
+            ArrayList<SesionTrabajo> sesiones = ((Academico) act).getSesiones();
+
+            if (sesiones != null && !sesiones.isEmpty()) {
+                // Si hay sesiones, hace visible la sección y configura el RecyclerView
+                layoutHistorial.setVisibility(View.VISIBLE);
+
+                RecyclerView rvSesiones = findViewById(R.id.rvSesiones);
+                rvSesiones.setLayoutManager(new LinearLayoutManager(this));
+
+                SesionAdapter adaptador = new SesionAdapter(sesiones);
+                rvSesiones.setAdapter(adaptador);
+            } else {
+                // Si es académica pero no tiene sesiones, oculta la sección
+                layoutHistorial.setVisibility(View.GONE);
+            }
+        } else {
+            // Si no es una actividad académica, oculta la sección
+            layoutHistorial.setVisibility(View.GONE);
+        }
     }
 
     private void configurarFila(int includeId, String etiqueta, String valor) {

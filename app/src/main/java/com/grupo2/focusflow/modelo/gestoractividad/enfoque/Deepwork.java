@@ -1,22 +1,25 @@
 package com.grupo2.focusflow.modelo.gestoractividad.enfoque;
 
+import java.util.concurrent.TimeUnit;
+
 public class Deepwork extends TecnicaEnfoque {
-    public Deepwork() {
-        super("Deep Work", 90, "Sesión de concentración prolongada sin interrupciones.");
+
+    private  long work_minutes;
+
+
+    public Deepwork(int work_minutes) {
+        super("Deep Work");
+        this.work_minutes = work_minutes;
     }
 
-    /*
-    public SesionTrabajo aplicarTecnica(Actividad actividad, VistaEnfoque vista) {
-        vista.mostrarMensaje("\n>>> INICIANDO SESION DE DEEP WORK EN '" + actividad.getNombre() + "' <<<");
-        vista.mostrarMensaje("Duración: 90 minutos (simulado)");
-        vista.esperarEnter("[Simulación: presione ENTER para finalizar la sesión]");
-        vista.mostrarMensaje("--- TIEMPO DE TRABAJO TERMINADO! ---");
-
-        SesionTrabajo sesion = new SesionTrabajo(LocalDate.now(), "Deep Work", 90);
-        actividad.registrarSesion(sesion);
-        vista.mostrarMensaje("Sesión completada y registrada. (Avance de la actividad actualizado en base al tiempo).");
-        vista.esperarEnter("Ahora toma un descanso de 5:00 minutos.\n Presione [ENTER] para inicar el descanso...");
-        return sesion;
+    @Override
+    public long getWorkDuration() {
+        return TimeUnit.MINUTES.toMillis(work_minutes);
     }
-     */
+
+    public void setWork_minutes( long work_minutes) {
+        this.work_minutes = work_minutes;
+    }
+
+
 }

@@ -1,21 +1,32 @@
 package com.grupo2.focusflow.modelo.gestoractividad.enfoque;
 
-import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
-import com.grupo2.focusflow.modelo.gestoractividad.actividad.sesion.SesionTrabajo;
-
 import java.io.Serializable;
 
+/**
+ * Clase base abstracta para cualquier técnica de enfoque. Define la estructura
+ * que las técnicas específicas como Pomodoro deben seguir.
+ */
 public abstract class TecnicaEnfoque implements Serializable {
-    protected String nombre;
-    protected int duracionMinutos;
-    protected String descripcion;
 
-    public TecnicaEnfoque(String nombre, int duracionMinutos, String descripcion) {
+    protected String nombre;
+
+    public TecnicaEnfoque(String nombre) {
         this.nombre = nombre;
-        this.duracionMinutos = duracionMinutos;
-        this.descripcion = descripcion;
     }
 
-    // public abstract SesionTrabajo aplicarTecnica(Actividad actividad, VistaEnfoque vista);
+    public String getNombre() {
+        return nombre;
+    }
+
+    // Métodos abstractos que cada técnica deberá implementar
+
+    /**
+     * Devuelve la duración del período de trabajo en milisegundos.
+     */
+    public abstract long getWorkDuration();
+
+
+
+
 
 }

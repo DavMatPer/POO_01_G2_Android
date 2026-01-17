@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">FocusFlow</string>
+    <string-array name="categorias_array">
+        <item>Personal</item>
+        <item>Académica</item>
+    </string-array>
+    <string-array name="tipos_academicos_array">
+        <item>Tarea</item>
+        <item>Proyecto</item>
+        <item>Examen</item>
+    </string-array>
+    <string-array name="prioridades_array">
+        <item>Baja</item>
+        <item>Media</item>
+        <item>Alta</item>
+    </string-array>
 </resources>

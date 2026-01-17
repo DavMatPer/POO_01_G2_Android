@@ -1,5 +1,7 @@
 package com.grupo2.focusflow.controlador;
 
+import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,8 +13,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.grupo2.focusflow.DeepworkActivity;
 import com.grupo2.focusflow.MostrarActividadActivity;
+import com.grupo2.focusflow.PomodoroActivity;
 import com.grupo2.focusflow.R;
+import com.grupo2.focusflow.RegistrarAvanceActivity;
+import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Personal;
@@ -43,7 +49,8 @@ public class ActividadAdapter extends RecyclerView.Adapter<ActividadAdapter.Acti
     public void onBindViewHolder(@NonNull ActividadViewHolder holder, int position) {
         Actividad actividad = listaActividades.get(position);
 
-        // 1. Asignar datos comunes [cite: 95]
+
+        // Asignar datos comunes
         holder.tvID.setText("ID: " + actividad.getId());
         holder.tvName.setText("Nombre: " + actividad.getNombre());
         holder.tvDate.setText("Fecha: " + actividad.getFechaLimite());
@@ -60,7 +67,7 @@ public class ActividadAdapter extends RecyclerView.Adapter<ActividadAdapter.Acti
         }
 
 
-        // 2. Lógica de visibilidad: Botón Avance [cite: 26]
+        // Lógica de visibilidad: Botón Avance
         // Solo visible si el avance es menor al 100%
         if (actividad.getAvance() < 100) {
             holder.btnProgress.setVisibility(View.VISIBLE);
@@ -68,9 +75,9 @@ public class ActividadAdapter extends RecyclerView.Adapter<ActividadAdapter.Acti
             holder.btnProgress.setVisibility(View.GONE);
         }
 
-        // 3. Lógica de visibilidad: Botones Académicos [cite: 11, 40]
+        // Lógica de visibilidad: Botones Académicos
         // Usamos polimorfismo para verificar el tipo de objeto
-        if (actividad instanceof Academico) {
+        if (actividad instanceof Academico && actividad.getAvance() < 100) {
             holder.llBtnAcademic.setVisibility(View.VISIBLE);
         } else {
             holder.llBtnAcademic.setVisibility(View.GONE);
@@ -87,6 +94,75 @@ public class ActividadAdapter extends RecyclerView.Adapter<ActividadAdapter.Acti
             v.getContext().startActivity(intent);
         });
 
+        // configurar el botón de eliminar actividad para qeu salte una alerta si lo presionamos
+        // Dentro de onBindViewHolder
+        holder.btnDelete.setOnClickListener(v -> {
+            // 1. OBTENER LA POSICIÓN REAL ACTUAL
+            int currentPosition = holder.getBindingAdapterPosition();
+            Context context = v.getContext();
+
+            // 2. VALIDAR (Importante para evitar crashes si el usuario hace clics rápidos)
+            if (currentPosition != RecyclerView.NO_POSITION) {
+                Actividad act = listaActividades.get(currentPosition);
+
+                View dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_confirm, null);
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(context);
+                builder.setView(dialogView);
+
+                final AlertDialog dialog = builder.create();
+                dialog.getWindow().setBackgroundDrawableResource(R.drawable.dialog_bg);
+
+
+                TextView dialogMessage = dialogView.findViewById(R.id.dialog_message);
+                Button btnYes = dialogView.findViewById(R.id.btn_dialog_yes);
+                Button btnNo = dialogView.findViewById(R.id.btn_dialog_no);
+
+                // personalizar mensaje
+                String message = "¿Está seguro que desea eliminar la actividad\n" + act.getNombre() + "?";
+                dialogMessage.setText(message);
+
+                // Configurar botones
+                btnYes.setOnClickListener(view -> {
+                    int latestPos = holder.getBindingAdapterPosition();
+                    if (latestPos != RecyclerView.NO_POSITION) {
+                        // Lógica de eliminación que ya tenías (¡está perfecta!)
+                        GestorActividades.getInstance(context).eliminarActividad(act, context);
+                        listaActividades.remove(latestPos);
+                        notifyItemRemoved(latestPos);
+                        notifyItemRangeChanged(latestPos, listaActividades.size());
+                    }
+                    dialog.dismiss(); // Cerrar el diálogo
+                });
+
+                btnNo.setOnClickListener(view -> {
+                    dialog.dismiss(); // Simplemente cerrar el diálogo
+                });
+                dialog.show();
+
+            }
+        });
+
+        // configurar el boton de avance
+        holder.btnProgress.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), RegistrarAvanceActivity.class);
+            intent.putExtra("ACTIVIDAD", actividad);
+            v.getContext().startActivity(intent);
+        });
+
+        // configurar el boton de Pomodoro
+        holder.btnPomodoro.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), PomodoroActivity.class);
+            intent.putExtra("ACTIVIDAD", actividad);
+            v.getContext().startActivity(intent);
+        });
+
+        // configurar el boton de Deepwork
+        holder.btnDeepwork.setOnClickListener(v -> {
+            Intent intent = new Intent(v.getContext(), DeepworkActivity.class);
+            intent.putExtra("ACTIVIDAD", actividad);
+            v.getContext().startActivity(intent);
+        });
 
     }
 

@@ -8,6 +8,7 @@ import java.time.LocalDate;
 
 public class Personal extends Actividad{
     private TipoActividad tipo = TipoActividad.PERSONAL;
+    private static final long serialVersionUID = 2L;
 
     public Personal(){}
 

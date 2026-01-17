@@ -21,6 +21,8 @@ public abstract class Actividad implements Serializable {
 
     protected static int ultimo_id = 0; // guarda el ultimo identificador dado
 
+    private static final long serialVersionUID = 1L;
+
     public Actividad() {
     }
 
@@ -146,6 +148,12 @@ public abstract class Actividad implements Serializable {
     public void setAvance(int avance) {
         if (avance > this.avance) {
             this.avance = avance;
+        }
+
+        if (avance < 100  && estado != Estado.EN_PROGRESO) {
+            estado = Estado.EN_PROGRESO;
+        } else if ( avance  == 100 && estado != Estado.TERMINADO) {
+            estado = Estado.TERMINADO;
         }
     }
 

@@ -13,4 +13,9 @@
     <color name="azulDeepwork">#00FFEF</color>
     <color name="azulAñadirActividad">#305CDE</color>
     <color name="bgItemActividad">#FFF3E7</color>
+    <color name="dialog_button_green">#008000</color>
+    <color name="dialog_button_red">#C62828</color>
+    <color name="reloj">#0D47A1</color>
+    <color name="celeste">#51D1F6</color>
+    <color name="celeste_oscuro">#2271B3</color>
 </resources>

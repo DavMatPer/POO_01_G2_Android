@@ -14,6 +14,7 @@ public class Academico extends Actividad {
     private TipoActividad tipo;  // tipo de actividad academica
 
     protected ArrayList<SesionTrabajo> sesiones;
+    private static final long serialVersionUID = 3L;
 
     public Academico() {}
 
@@ -76,32 +77,25 @@ public class Academico extends Actividad {
 
     public void registrarSesion(SesionTrabajo sesion) {
         sesiones.add(sesion);
-        recalcularAvance();
+        recalcularAvance(sesion);
 
-        if (avance < 100  && estado != Estado.EN_PROGRESO) {
-            estado = Estado.EN_PROGRESO;
-        } else if ( avance  == 100 && estado != Estado.TERMINADO) {
-            estado = Estado.TERMINADO;
-        }
     }
 
     /**
      * Recalcula el porcentaje de avance basado en el tiempo total de las sesiones
      * y el tiempo estimado de la actividad.
      */
-    private void recalcularAvance() {
+    private void recalcularAvance(SesionTrabajo sesion) {
         if (tiempoEstimado <= 0) return; // Evitar división por cero
 
-        int tiempoTotalTrabajado = 0;
-        for (SesionTrabajo sesion : sesiones) {
-            tiempoTotalTrabajado += sesion.getMinutosTrabajados();
-        }
+        int timpoTrabajadoAhora = sesion.getMinutosTrabajados();
+        int tiempoTrabajdoAntes = (int) tiempoEstimado * (avance / 100);
 
-        // El tiempo estimado está en horas, lo convertimos a minutos
-        double tiempoEstimadoMinutos = this.tiempoEstimado * 60.0;
+        int tiempoTotalTrabajado = tiempoTrabajdoAntes + timpoTrabajadoAhora;
+
 
         // Calculamos el avance y lo limitamos a un máximo de 100
-        this.avance = (int) Math.min(100, (tiempoTotalTrabajado / tiempoEstimadoMinutos) * 100);
+        setAvance(Math.min(100, (tiempoTotalTrabajado / tiempoEstimado) * 100)) ;
     }
 
 
@@ -120,20 +114,6 @@ public class Academico extends Actividad {
     // Metodo getter para que devuelva las sesiones
     public ArrayList<SesionTrabajo> getSesiones() {
         return sesiones;
-    }
-
-    /**
-     * Agregr todas las sesiones guardadas previamente
-     * @param sesiones sesiones a agregar
-     */
-    public void agregarSesiones(ArrayList<SesionTrabajo> sesiones) {
-        this.sesiones.addAll(sesiones);
-        recalcularAvance();
-        if (avance < 100 && estado != Estado.EN_PROGRESO) {
-            estado = Estado.EN_PROGRESO;
-        } else if (avance == 100 && estado != Estado.TERMINADO) {
-            estado = Estado.TERMINADO;
-        }
     }
 
     // Métodos
