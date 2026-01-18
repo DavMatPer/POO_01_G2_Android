@@ -241,16 +241,7 @@ public class ControlHidratacionActivity extends AppCompatActivity {
         tvPercent.setText(porcentaje + "%");
         progressCircle.setProgress(porcentaje);
 
-        // 6) Lista vacía (visual)
-        if (registros.isEmpty()) {
-            tvEmptyRegistros.setVisibility(TextView.VISIBLE);
-            rvRegistros.setVisibility(RecyclerView.GONE);
-        } else {
-            tvEmptyRegistros.setVisibility(TextView.GONE);
-            rvRegistros.setVisibility(RecyclerView.VISIBLE);
-        }
-
-        // 7) Actualizar recycler
+        // 6) Actualizar recycler
         adapter.setData(registros);
     }
 
@@ -276,7 +267,7 @@ public class ControlHidratacionActivity extends AppCompatActivity {
     }
 
     private void mostrarFechaEnUI(LocalDate fecha) {
-        // Tu UI muestra dd/MM/yyyy
+        // UI muestra dd/MM/yyyy
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.getDefault());
         etFecha.setText(fecha.format(fmt));
     }

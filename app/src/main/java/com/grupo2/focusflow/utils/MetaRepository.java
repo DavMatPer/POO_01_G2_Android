@@ -17,7 +17,7 @@ import java.util.TreeMap;
  * Repositorio para manejar la META DIARIA por FECHA.
  *
  * Reglas del proyecto:
- * - Primera vez (sin archivo o sin metas): mostrar 0 ml.
+ * - Primera vez (sin archivo o sin metas): mostrar 2000 ml.
  * - Luego, la meta se mantiene para días siguientes hasta que el usuario la cambie.
  *   (Si un día no tiene meta explícita, se usa la última meta guardada anterior).
  * - Si el usuario cambia la meta el mismo día, se reescribe la meta de ese día.
@@ -33,7 +33,7 @@ import java.util.TreeMap;
 public class MetaRepository {
 
     private static final String FILE_NAME = "meta_hidratacion.csv";
-    private static final int FIRST_TIME_META = 0; // <- SOLO cuando no existe ninguna meta guardada aún
+    private static final int FIRST_TIME_META = 2000; // <- SOLO cuando no existe ninguna meta guardada aún
 
     private final Context appContext;
 

@@ -73,7 +73,7 @@ public class RegistroHidratacionActivity extends AppCompatActivity {
                 return;
             }
 
-            // 2) Hora: si el usuario no la eligió, error (según tu requisito: el usuario pone la hora)
+            // 2) Hora: si el usuario no la eligió
             if (horaSeleccionada == null) {
                 etHora.setError("Seleccione la hora");
                 return;

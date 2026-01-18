@@ -72,7 +72,7 @@ public class MetaActivity extends AppCompatActivity {
             // 3) Guardar (se reescribe si ya había meta hoy)
             metaRepo.setMeta(LocalDate.now(), nuevaMeta);
 
-            // 4) Devolver RESULT_OK para que Main refresque (aunque tú ya refrescas igual)
+            // 4) Devolver RESULT_OK para que Main refresque
             setResult(RESULT_OK);
             finish();
         });
