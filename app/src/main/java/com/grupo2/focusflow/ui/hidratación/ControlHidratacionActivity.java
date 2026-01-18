@@ -73,8 +73,7 @@ public class ControlHidratacionActivity extends AppCompatActivity {
         registroRepo = new RegistroRepository(this);
 
         // 2.1) Limpieza recomendada (NO afecta el día actual; solo borra historial antiguo del archivo)
-        //      - Registros: mantener 30 días (recomendado)
-        //      - Metas: normalmente NO se purgan; si quieres, mantén 365 días (opcional)
+        //      - Registros: mantener 30 días
         registroRepo.purgeOlderThanDays(30);
         // metaRepo.purgeOlderThanDays(365); // opcional
 
