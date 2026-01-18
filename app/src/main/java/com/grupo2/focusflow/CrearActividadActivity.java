@@ -1,7 +1,5 @@
 package com.grupo2.focusflow;
 
-import static android.widget.Toast.makeText;
-
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -23,7 +21,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Personal;
-import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.Estado;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.Prioridad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.TipoActividad;
 
@@ -33,12 +30,12 @@ import java.util.Calendar;
 
 public class CrearActividadActivity extends AppCompatActivity {
 
-    // Crear las variables para recibir los datos del usuario
     private Spinner spinnerCategoria, spinnerTipoAcademico, spinnerPrioridad;
     private EditText etNombre, etDescripcion, etAsignatura, etFecha, etTiempoEstimado, etLugar;
     private LinearLayout layoutTipo, layoutAsignatura, layoutLugar;
     private Button btnGuardar, btnCancelar;
-    private LocalDate fechaSeleccionada; // Calendario para fecha
+    private LocalDate fechaSeleccionada;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -52,37 +49,25 @@ public class CrearActividadActivity extends AppCompatActivity {
         btnCancelar.setOnClickListener(v -> finish());
         btnGuardar.setOnClickListener(v -> procesarGuardado());
 
-        // Logica para mostrar los elementos de academico y de personal segun corresponda
-        // Escuchador para el cambio de selección en el Spinner de Categoría
         spinnerCategoria.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView parent, View view, int position, long id) {
-                // Obtenemos la opción seleccionada
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String seleccion = parent.getItemAtPosition(position).toString();
 
-                // Lógica para Categoría ACADÉMICA
                 if (seleccion.equalsIgnoreCase("Académica")) {
-                    // Mostramos elementos académicos [cite: 44]
-                    layoutTipo.setVisibility(View.VISIBLE);
+                    layoutTipo.setVisibility(View.GONE);
                     layoutAsignatura.setVisibility(View.VISIBLE);
-
-                    // El campo Lugar se puede dejar visible ya que es opcional en ambos [cite: 42, 44]
                     layoutLugar.setVisibility(View.VISIBLE);
                 }
-                // Lógica para Categoría PERSONAL
                 else if (seleccion.equalsIgnoreCase("Personal")) {
-                    // Mostramos elementos personales [cite: 42]
                     layoutLugar.setVisibility(View.VISIBLE);
-
-                    // Ocultamos elementos académicos que no aplican [cite: 44]
                     layoutTipo.setVisibility(View.GONE);
                     layoutAsignatura.setVisibility(View.GONE);
                 }
             }
 
             @Override
-            public void onNothingSelected(AdapterView parent) {
-                // Opcionalmente, definir un estado por defecto si nada está seleccionado
+            public void onNothingSelected(AdapterView<?> parent) {
             }
         });
 
@@ -113,19 +98,16 @@ public class CrearActividadActivity extends AppCompatActivity {
     }
 
     private void configurarSpinners() {
-        // 1. Adapter para Categoría
         ArrayAdapter<CharSequence> adapterCat = ArrayAdapter.createFromResource(this,
                 R.array.categorias_array, android.R.layout.simple_spinner_item);
         adapterCat.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerCategoria.setAdapter(adapterCat);
 
-        // 2. Adapter para Tipo (Académico)
         ArrayAdapter<CharSequence> adapterTipo = ArrayAdapter.createFromResource(this,
                 R.array.tipos_academicos_array, android.R.layout.simple_spinner_item);
         adapterTipo.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerTipoAcademico.setAdapter(adapterTipo);
 
-        // 3. Adapter para Prioridad
         ArrayAdapter<CharSequence> adapterPrio = ArrayAdapter.createFromResource(this,
                 R.array.prioridades_array, android.R.layout.simple_spinner_item);
         adapterPrio.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -148,7 +130,6 @@ public class CrearActividadActivity extends AppCompatActivity {
         Actividad nueva;
         String categoria = spinnerCategoria.getSelectedItem().toString();
 
-        // Datos comunes
         String nombre = etNombre.getText().toString();
         String desc = etDescripcion.getText().toString();
         Prioridad prio = Prioridad.valueOf(spinnerPrioridad.getSelectedItem().toString().toUpperCase());
@@ -156,14 +137,13 @@ public class CrearActividadActivity extends AppCompatActivity {
 
         if (categoria.equalsIgnoreCase("Académica")) {
             TipoActividad tipo = TipoActividad.valueOf(spinnerTipoAcademico.getSelectedItem().toString().toUpperCase());
-            int horas = Integer.parseInt(etTiempoEstimado.getText().toString()) ;
-            nueva = new Academico(etAsignatura.getText().toString(),tipo, nombre,   prio,  fechaSeleccionada, horas ,  desc);
+            int horas = Integer.parseInt(etTiempoEstimado.getText().toString());
+            nueva = new Academico(etAsignatura.getText().toString(), tipo, nombre, prio, fechaSeleccionada, horas, desc);
         } else {
             int mins = Integer.parseInt(etTiempoEstimado.getText().toString());
             nueva = new Personal(nombre, prio, fechaSeleccionada, mins, desc, lugar);
         }
 
-        // Devolver el objeto serializado a la actividad anterior
         Intent intent = new Intent();
         intent.putExtra("NUEVA_ACTIVIDAD", nueva);
         setResult(RESULT_OK, intent);
@@ -178,4 +158,3 @@ public class CrearActividadActivity extends AppCompatActivity {
         return true;
     }
 }
-

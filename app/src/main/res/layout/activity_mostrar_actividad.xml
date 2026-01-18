@@ -1,56 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- MODIFICADO: Layout para mostrar detalles de actividad con diseño mejorado -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@android:color/white"
     tools:context=".MostrarActividadActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="8dp">
+        android:padding="16dp">
 
+        <!-- MODIFICADO: Título centrado con formato correcto -->
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="DETALLES DE LA ACTIVIDAD (ID 2)"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/black"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Ocultamos el toolbar original -->
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/cabecera"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/background"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            android:layout_height="0dp"
+            android:visibility="gone"/>
 
-            <TextView
-                android:id="@+id/tvTitulo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text=""
-                android:textAppearance="@style/letraMenu"
-                tools:text="Detalles de actividad (ID 0)" />
-        </androidx.appcompat.widget.Toolbar>
-
+        <!-- Sección Información General -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Información General"
             android:textStyle="bold"
-            android:textSize="25sp"
+            android:textSize="18sp"
+            android:textColor="@android:color/black"
             android:layout_marginBottom="8dp"/>
 
+        <!-- MODIFICADO: CardView con borde negro -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="8dp"
-            android:layout_marginBottom="24dp">
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginBottom="24dp"
+            app:strokeWidth="1dp"
+            app:strokeColor="#000000">
 
+            <!-- MODIFICADO: Agregamos un LinearLayout con borde para simular el stroke -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="12dp">
+                android:padding="16dp"
+                android:background="@drawable/card_border">
 
                 <include android:id="@+id/detNombre" layout="@layout/item_fila" />
                 <include android:id="@+id/detTipo" layout="@layout/item_fila" />
@@ -63,6 +74,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
+        <!-- Sección Historial -->
         <LinearLayout
             android:id="@+id/layoutHistorial"
             android:layout_width="match_parent"
@@ -76,58 +88,74 @@
                 android:layout_height="wrap_content"
                 android:text="Historial de Gestión del Tiempo"
                 android:textStyle="bold"
-                android:textSize="25sp"
+                android:textSize="18sp"
+                android:textColor="@android:color/black"
                 android:layout_marginBottom="12dp"/>
 
+            <!-- MODIFICADO: Tabla con bordes correctos -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#E9ECEF"
-                android:orientation="horizontal"
-                android:padding="8dp">
+                android:orientation="vertical"
+                android:background="@drawable/table_border">
 
-                <TextView
-                    android:layout_width="0dp"
+                <!-- Encabezado de la tabla -->
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Fecha Sesión"
-                    android:textStyle="bold"
-                    android:textSize="15sp" />
+                    android:background="#E9ECEF"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1.2"
-                    android:text="Técnica Aplicada"
-                    android:textStyle="bold"
-                    android:textSize="15sp" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Fecha Sesión"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black"/>
 
-                <TextView
-                    android:layout_width="0dp"
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Técnica Aplicada"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black"
+                        android:gravity="center"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Duración (min)"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:textColor="@android:color/black"
+                        android:gravity="center"/>
+                </LinearLayout>
+
+                <!-- RecyclerView para las filas -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvSesiones"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="0.8"
-                    android:text="Duración (min)"
-                    android:textStyle="bold"
-                    android:textSize="15sp"
-                    android:gravity="end" />
+                    android:nestedScrollingEnabled="false"
+                    tools:listitem="@layout/item_sesion"/>
+
             </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvSesiones"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false"
-                tools:listitem="@layout/item_sesion"
-                android:paddingHorizontal="10dp"/>
-
         </LinearLayout>
 
+        <!-- Botón Volver -->
         <Button
             android:id="@+id/btnVolver"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_marginTop="24dp"
             android:text="Volver al listado"
+            android:textColor="@android:color/white"
             android:backgroundTint="#007BFF" />
 
     </LinearLayout>
