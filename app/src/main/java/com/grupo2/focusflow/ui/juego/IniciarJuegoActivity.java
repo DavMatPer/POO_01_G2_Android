@@ -2,6 +2,7 @@ package com.grupo2.focusflow.ui.juego;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -17,5 +18,8 @@ public class IniciarJuegoActivity extends AppCompatActivity {
             Intent intent = new Intent(IniciarJuegoActivity.this, MemoriaActivity.class);
             startActivity(intent);
         });
+
+        Button btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
     }
 }

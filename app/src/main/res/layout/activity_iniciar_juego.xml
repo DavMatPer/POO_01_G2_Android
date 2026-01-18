@@ -31,7 +31,16 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:text="Iniciar Juego"
-        android:backgroundTint="#2E7D32"
-        android:textColor="#FFFFFF"
+        android:backgroundTint="@color/verde"
+        android:textColor="@color/white"
+        android:padding="12dp"/>
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Volver al menú"
+        android:backgroundTint="@color/rojo"
+        android:textColor="@color/white"
         android:padding="12dp"/>
 </LinearLayout>

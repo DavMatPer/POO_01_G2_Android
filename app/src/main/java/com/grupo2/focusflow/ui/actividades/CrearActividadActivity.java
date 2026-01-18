@@ -4,6 +4,7 @@ import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -42,6 +43,7 @@ public class CrearActividadActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_crear_actividad);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
 
         inicializarComponentes();
         configurarSpinners();
@@ -56,7 +58,7 @@ public class CrearActividadActivity extends AppCompatActivity {
                 String seleccion = parent.getItemAtPosition(position).toString();
 
                 if (seleccion.equalsIgnoreCase("Académica")) {
-                    layoutTipo.setVisibility(View.GONE);
+                    layoutTipo.setVisibility(View.VISIBLE);
                     layoutAsignatura.setVisibility(View.VISIBLE);
                     layoutLugar.setVisibility(View.VISIBLE);
                 }

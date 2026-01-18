@@ -6,12 +6,9 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-<<<<<<< HEAD
-    tools:context=".ui.actividades.MostrarActividadActivity">
-=======
-    android:background="@android:color/white"
-    tools:context=".MostrarActividadActivity">
->>>>>>> refs/remotes/origin/master
+    tools:context=".ui.actividades.MostrarActividadActivity"
+    android:background="@android:color/white">
+
 
     <LinearLayout
         android:layout_width="match_parent"

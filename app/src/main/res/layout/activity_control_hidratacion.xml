@@ -31,9 +31,9 @@ Pantalla principal:
             android:textColor="@color/primary"
             android:textSize="20sp"
             android:textStyle="bold"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            app:layout_constraintTop_toTopOf="parent" />
 
         <!-- Tarjeta: Seleccionar Fecha -->
         <com.google.android.material.card.MaterialCardView
@@ -99,8 +99,6 @@ Pantalla principal:
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-
-
         <!-- Tarjeta: Progreso y Meta -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardProgreso"
@@ -110,7 +108,7 @@ Pantalla principal:
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp"
             app:cardBackgroundColor="@android:color/white"
-            app:layout_constraintTop_toBottomOf="@id/cardFecha"
+            app:layout_constraintTop_toBottomOf="@+id/cardFecha"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
@@ -189,8 +187,6 @@ Pantalla principal:
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
-
-
 
         <!-- Tarjeta: Registros del día (DINÁMICA) -->
         <com.google.android.material.card.MaterialCardView
@@ -276,6 +272,7 @@ Pantalla principal:
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Botón grande inferior -->
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRegistrar"
             android:layout_width="0dp"
@@ -284,12 +281,31 @@ Pantalla principal:
             android:text="Registrar nueva toma de agua"
             android:textAllCaps="false"
             android:textStyle="bold"
-            app:cornerRadius="12dp"
             app:backgroundTint="@color/btn_green"
-            app:layout_constraintTop_toBottomOf="@id/cardRegistros"
-            app:layout_constraintStart_toStartOf="parent"
+            app:cornerRadius="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardRegistros"
+            app:layout_constraintVertical_bias="0.36" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:text="Volver al menú"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            app:backgroundTint="@color/rojo"
+            app:cornerRadius="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnRegistrar"
+            app:layout_constraintVertical_bias="0.222" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

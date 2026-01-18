@@ -1,4 +1,4 @@
-package com.grupo2.focusflow.ui.sostenibilidad;
+package com.grupo2.focusflow.ui.hidratación;
 
 import android.app.TimePickerDialog;
 import android.os.Bundle;

@@ -3,6 +3,7 @@ package com.grupo2.focusflow.ui.hidratación;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -18,7 +19,6 @@ import com.google.android.material.progressindicator.CircularProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.grupo2.focusflow.R;
-import com.grupo2.focusflow.ui.sostenibilidad.RegistroHidratacionActivity;
 import com.grupo2.focusflow.controlador.RegistrosAdapter;
 import com.grupo2.focusflow.modelo.hidratacion.Registro;
 import com.grupo2.focusflow.utils.MetaRepository;
@@ -32,6 +32,9 @@ import java.util.Locale;
 
 
 public class ControlHidratacionActivity extends AppCompatActivity {
+
+    //Boton Atras
+    MaterialButton btnBack;
 
     // Repos (DATA)
     private MetaRepository metaRepo;
@@ -78,6 +81,8 @@ public class ControlHidratacionActivity extends AppCompatActivity {
         // metaRepo.purgeOlderThanDays(365); // opcional
 
         // 3) Vincular UI
+        btnBack = findViewById(R.id.btnBack);
+
         tilFecha = findViewById(R.id.tilFecha);
         etFecha  = findViewById(R.id.etFecha);
 
@@ -136,6 +141,9 @@ public class ControlHidratacionActivity extends AppCompatActivity {
             Intent i = new Intent(ControlHidratacionActivity.this, RegistroHidratacionActivity.class);
             registroLauncher.launch(i);
         });
+
+        btnBack.setOnClickListener(v -> finish());
+
 
         // 7) Cargar datos y pintar UI
         refrescarPantalla();

@@ -20,7 +20,7 @@ import com.grupo2.focusflow.ui.sostenibilidad.SostenibilidadActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    private Button btnGestionActividades, btnJuego, btnControlHidratacion, btnSostenibilidad;
+    private Button btnGestionActividades, btnJuego, btnControlHidratacion, btnSostenibilidad, btnSalir;
 
 
     @Override
@@ -48,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
         btnJuego = findViewById(R.id.btnJuego);
         btnControlHidratacion = findViewById(R.id.btnControlHidratacion);
         btnSostenibilidad = findViewById(R.id.btnSostenibilidad);
+        btnSalir = findViewById(R.id.btnSalir);
     }
 
     private void configurarListeners() {
@@ -76,6 +77,13 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 nextActivity(ControlHidratacionActivity.class);
+            }
+        });
+
+        btnSalir.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finishAffinity();
             }
         });
 

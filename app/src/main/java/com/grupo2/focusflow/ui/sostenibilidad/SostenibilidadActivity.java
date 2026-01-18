@@ -28,7 +28,7 @@ public class SostenibilidadActivity extends AppCompatActivity {
     private TextView tvVecesTransporte, tvVecesEnvases, tvVecesImpresiones, tvVecesMateriales;
     private TextView tvLogroTransporte, tvLogroImpresiones, tvLogroEnvases, tvLogroMateriales;
     private TextView tvDiasAlMenosUna, tvDiasCompletos;
-    private Button btnRegistrar;
+    private Button btnRegistrar, btnBack;
 
     // --- Lógica y Datos ---
     private NivelKarma karma;
@@ -92,6 +92,8 @@ public class SostenibilidadActivity extends AppCompatActivity {
             Intent intent = new Intent(this, RegistroSostenibilidadActivity.class);
             registroSostenibilidadLauncher.launch(intent);
         });
+
+        btnBack.setOnClickListener(v -> finish());
     }
 
     /**
@@ -110,6 +112,7 @@ public class SostenibilidadActivity extends AppCompatActivity {
         tvVecesMateriales = findViewById(R.id.tvVecesMateriales);
         tvLogroMateriales = findViewById(R.id.tvLogroMateriales);
         btnRegistrar = findViewById(R.id.btnRegistrarAcciones);
+        btnBack = findViewById(R.id.btnBack);
     }
 
     /**
