@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -11,6 +11,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.grupo2.focusflow.R;
+import com.grupo2.focusflow.ui.actividades.GestionActividadesActivity;
+import com.grupo2.focusflow.ui.hidratación.ControlHidratacionActivity;
+import com.grupo2.focusflow.ui.juego.IniciarJuegoActivity;
+import com.grupo2.focusflow.ui.sostenibilidad.SostenibilidadActivity;
 
 public class MainActivity extends AppCompatActivity {
 

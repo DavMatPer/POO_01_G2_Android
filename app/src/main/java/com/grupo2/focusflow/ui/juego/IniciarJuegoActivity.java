@@ -1,9 +1,11 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.juego;
 
 import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.grupo2.focusflow.R;
 
 public class IniciarJuegoActivity extends AppCompatActivity {
     @Override

@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:padding="16dp"
-    tools:context=".DeepworkActivity">
+    tools:context=".ui.actividades.DeepworkActivity">
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"

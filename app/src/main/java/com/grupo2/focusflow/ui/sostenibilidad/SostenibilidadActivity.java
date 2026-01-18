@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.sostenibilidad;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,6 +10,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.sostenibilidad.GestorSostenibilidad;
 import com.grupo2.focusflow.modelo.sostenibilidad.NivelKarma;
 import com.grupo2.focusflow.modelo.sostenibilidad.RegistroDiario;
@@ -18,7 +19,6 @@ import com.grupo2.focusflow.modelo.sostenibilidad.enums.Acciones;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Locale;
 
 public class SostenibilidadActivity extends AppCompatActivity {

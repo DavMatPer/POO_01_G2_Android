@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.actividades;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -14,6 +14,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;

@@ -9,7 +9,7 @@
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:padding="20dp"
-    tools:context=".RegistrarAvanceActivity">
+    tools:context=".ui.actividades.RegistrarAvanceActivity">
 
     <TextView
         android:layout_width="wrap_content"

@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.actividades;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -9,12 +9,12 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.Toolbar;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;

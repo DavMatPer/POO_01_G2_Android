@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.juego;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.juego.Carta;
 import com.grupo2.focusflow.modelo.juego.JuegoMemoria;
 

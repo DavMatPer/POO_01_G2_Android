@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:gravity="center"
     android:padding="16dp"
-    tools:context=".PomodoroActivity">
+    tools:context=".ui.actividades.PomodoroActivity">
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"

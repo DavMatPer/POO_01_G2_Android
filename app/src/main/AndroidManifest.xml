@@ -12,10 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FocusFlow" >
         <activity
-            android:name=".DeepworkActivity"
+            android:name=".ui.actividades.DeepworkActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,43 +24,43 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".PomodoroActivity"
+            android:name=".ui.actividades.PomodoroActivity"
             android:exported="false" />
         <activity
-            android:name=".RegistrarAvanceActivity"
+            android:name=".ui.actividades.RegistrarAvanceActivity"
             android:exported="false" />
         <activity
-            android:name=".CrearActividadActivity"
+            android:name=".ui.actividades.CrearActividadActivity"
             android:exported="false" />
         <activity
-            android:name=".MostrarActividadActivity"
+            android:name=".ui.actividades.MostrarActividadActivity"
             android:exported="false" />
         <activity
-            android:name=".GestionActividadesActivity"
+            android:name=".ui.actividades.GestionActividadesActivity"
             android:exported="false" />
 
 
         <activity
-            android:name=".IniciarJuegoActivity"
+            android:name=".ui.juego.IniciarJuegoActivity"
             android:exported="false" />
 
-        <activity android:name=".MemoriaActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".SostenibilidadActivity"
-            android:exported="false" />
-        <activity
-            android:name=".RegistroSostenibilidadActivity"
+        <activity android:name=".ui.juego.MemoriaActivity"
             android:exported="false" />
 
         <activity
-            android:name=".ControlHidratacionActivity"
+            android:name=".ui.sostenibilidad.SostenibilidadActivity"
             android:exported="false" />
         <activity
-            android:name=".MetaActivity"
+            android:name=".ui.sostenibilidad.RegistroSostenibilidadActivity"
             android:exported="false" />
-        <activity android:name=".RegistroHidratacionActivity"
+
+        <activity
+            android:name=".ui.hidratación.ControlHidratacionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.hidratación.MetaActivity"
+            android:exported="false" />
+        <activity android:name=".ui.sostenibilidad.RegistroHidratacionActivity"
             android:exported="false" />
 
 

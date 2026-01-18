@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.actividades;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -14,7 +14,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.grupo2.focusflow.CrearActividadActivity;
 import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.controlador.ActividadAdapter;
 import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;

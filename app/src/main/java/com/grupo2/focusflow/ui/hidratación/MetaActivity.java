@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.hidratación;
 
 import android.os.Bundle;
 import android.widget.EditText;
@@ -7,6 +7,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.utils.MetaRepository;
 
 import java.time.LocalDate;

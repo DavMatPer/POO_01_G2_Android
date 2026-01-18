@@ -13,11 +13,11 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.grupo2.focusflow.DeepworkActivity;
-import com.grupo2.focusflow.MostrarActividadActivity;
-import com.grupo2.focusflow.PomodoroActivity;
+import com.grupo2.focusflow.ui.actividades.DeepworkActivity;
+import com.grupo2.focusflow.ui.actividades.MostrarActividadActivity;
+import com.grupo2.focusflow.ui.actividades.PomodoroActivity;
 import com.grupo2.focusflow.R;
-import com.grupo2.focusflow.RegistrarAvanceActivity;
+import com.grupo2.focusflow.ui.actividades.RegistrarAvanceActivity;
 import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;

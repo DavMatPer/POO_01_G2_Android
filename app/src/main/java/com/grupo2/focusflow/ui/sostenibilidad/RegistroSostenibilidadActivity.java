@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.sostenibilidad;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -8,6 +8,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.sostenibilidad.enums.Acciones;
 
 import java.time.LocalDate;

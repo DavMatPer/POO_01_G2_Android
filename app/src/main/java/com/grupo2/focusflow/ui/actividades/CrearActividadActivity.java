@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.actividades;
 
 import static android.widget.Toast.makeText;
 
@@ -20,10 +20,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Personal;
-import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.Estado;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.Prioridad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.TipoActividad;
 

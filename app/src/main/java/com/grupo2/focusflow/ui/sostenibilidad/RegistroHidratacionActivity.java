@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.sostenibilidad;
 
 import android.app.TimePickerDialog;
 import android.os.Bundle;
@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 
 import com.google.android.material.button.MaterialButton;
+import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.utils.RegistroRepository;
 
 import java.time.LocalDate;

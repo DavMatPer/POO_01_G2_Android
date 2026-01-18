@@ -1,4 +1,4 @@
-package com.grupo2.focusflow;
+package com.grupo2.focusflow.ui.hidratación;
 
 import android.app.DatePickerDialog;
 import android.content.Intent;
@@ -17,6 +17,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.grupo2.focusflow.R;
+import com.grupo2.focusflow.ui.sostenibilidad.RegistroHidratacionActivity;
 import com.grupo2.focusflow.controlador.RegistrosAdapter;
 import com.grupo2.focusflow.modelo.hidratacion.Registro;
 import com.grupo2.focusflow.utils.MetaRepository;
