@@ -58,9 +58,13 @@ public class MemoriaActivity extends AppCompatActivity {
         txtTiempo = findViewById(R.id.txtTiempo);
         txtMejorTiempo = findViewById(R.id.txtMejorTiempo);
         Button btnReiniciar = findViewById(R.id.btnReiniciar);
+        Button btnBack = findViewById(R.id.btnBack);
 
         // 2. Configurar el botón de reinicio
         btnReiniciar.setOnClickListener(v -> reiniciarJuego());
+        // 2.1 Connfigurar el botón de volver
+        btnBack.setOnClickListener(v -> finish());
+
 
         // 3. Cargar récord y empezar
         mostrarMejorTiempo();

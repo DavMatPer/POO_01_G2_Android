@@ -48,7 +48,16 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Reiniciar Juego"
-        android:backgroundTint="#2E7D32"
+        android:backgroundTint="@color/verde"
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver"
+        android:backgroundTint="@color/rojo"
         android:textColor="#FFFFFF"
         android:layout_marginTop="10dp"/>
 

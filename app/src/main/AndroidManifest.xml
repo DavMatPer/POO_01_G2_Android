@@ -57,6 +57,9 @@
         <activity
             android:name=".ui.juego.IniciarJuegoActivity"
             android:exported="false" />
+        <activity android:name=".ui.juego.MemoriaActivity"
+            android:exported="false" />
+
 
         <!-- Flujo de Hidratación -->
         <activity
