@@ -2,8 +2,11 @@ package com.grupo2.focusflow.ui.hidratación;
 
 import android.app.DatePickerDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.ImageButton;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -25,6 +28,7 @@ import com.grupo2.focusflow.utils.MetaRepository;
 import com.grupo2.focusflow.utils.RegistroRepository;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.List;
@@ -57,6 +61,10 @@ public class ControlHidratacionActivity extends AppCompatActivity {
     // Fecha seleccionada (por ahora trabajamos HOY; luego podrás usar la seleccionada)
     private LocalDate fechaSeleccionada = LocalDate.now();
 
+    // CONSTANTES sharedPreferences
+    private static final String PREFS_NAME = "HidrataciónPrefs";
+    private static final String KEY_INICIALIZADO = "app_inicializado";
+
     // Launchers (para volver desde Meta y Registro y refrescar)
     private final ActivityResultLauncher<Intent> metaLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> refrescarPantalla());
@@ -74,6 +82,8 @@ public class ControlHidratacionActivity extends AppCompatActivity {
         // 2) Inicializar repositorios (DATA)
         metaRepo = new MetaRepository(this);
         registroRepo = new RegistroRepository(this);
+        // inicializar los datos por defecto
+        inicializarApp();
 
         // 2.1) Limpieza recomendada (NO afecta el día actual; solo borra historial antiguo del archivo)
         //      - Registros: mantener 30 días
@@ -101,24 +111,44 @@ public class ControlHidratacionActivity extends AppCompatActivity {
         // 3.1) Click en un registro: muestra diálogo y permite ELIMINAR.
         //      Si el usuario confirma, se borra del CSV y se refresca la pantalla (lista/total/%/círculo).
         adapter.setOnRegistroClickListener(registro -> {
-            new AlertDialog.Builder(ControlHidratacionActivity.this)
-                    .setTitle("Eliminar registro")
-                    .setMessage("¿Deseas eliminar este registro?\n\n" + registro.getTextoParaLista())
-                    .setPositiveButton("Eliminar", (dialog, which) -> {
 
-                        // Borra del archivo por coincidencia exacta: fecha + hora + ml
-                        // (Tu repository elimina SOLO la primera coincidencia)
-                        registroRepo.deleteRegistro(
-                                fechaSeleccionada,
-                                registro.getHora(),
-                                registro.getTotal()
-                        );
+            // crear diálogo de confirmación
+            View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_confirm, null);
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setView(dialogView);
 
-                        // Refresca UI: vuelve a leer CSV, recalcula total, % y actualiza RecyclerView
-                        refrescarPantalla();
-                    })
-                    .setNegativeButton("Cancelar", (dialog, which) -> dialog.dismiss())
-                    .show();
+            final AlertDialog dialog = builder.create();
+            dialog.getWindow().setBackgroundDrawableResource(R.drawable.dialog_bg);
+
+            TextView dialogMessage = dialogView.findViewById(R.id.dialog_message);
+            Button btnYes = dialogView.findViewById(R.id.btn_dialog_yes);
+            Button btnNo = dialogView.findViewById(R.id.btn_dialog_no);
+
+            dialogMessage.setText("¿Deseas eliminar este registro?\n\n" + registro.getTextoParaLista());
+            btnYes.setText("Eliminar");
+            btnNo.setText("Cancelar");
+
+
+            btnYes.setOnClickListener(view -> {
+                // Borra del archivo por coincidencia exacta: fecha + hora + ml
+                // (Tu repository elimina SOLO la primera coincidencia)
+                registroRepo.deleteRegistro(
+                        fechaSeleccionada,
+                        registro.getHora(),
+                        registro.getTotal()
+                );
+
+                // Refresca UI: vuelve a leer CSV, recalcula total, % y actualiza RecyclerView
+                refrescarPantalla();
+                dialog.dismiss();
+            });
+
+            btnNo.setOnClickListener(view -> {
+                dialog.dismiss();
+            });
+            dialog.show();
+
+
         });
 
 
@@ -147,6 +177,31 @@ public class ControlHidratacionActivity extends AppCompatActivity {
 
         // 7) Cargar datos y pintar UI
         refrescarPantalla();
+    }
+
+    /**
+     * Este método solo se ejecuta al entrar por primera vez en esta carpeta
+     * Crea los registros por defecto
+     */
+    private  void inicializarApp() {
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        boolean appInicializado = prefs.getBoolean(KEY_INICIALIZADO, false);
+
+        if (appInicializado) {
+            return;
+        }
+
+        //fecha Actual
+        LocalDate fechaActual = LocalDate.now();
+
+        // registros de 250 a 8:30AM y 300 a 12:15 PM
+        registroRepo.addRegistro(fechaActual, LocalTime.of(8, 30), 250);
+        registroRepo.addRegistro(fechaActual, LocalTime.of(12, 15), 300);
+
+        // marcar como inicializado
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putBoolean(KEY_INICIALIZADO, true);
+        editor.apply();
     }
 
     @Override
