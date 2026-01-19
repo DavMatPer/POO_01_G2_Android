@@ -25,18 +25,12 @@ public class RegistroSostenibilidadActivity extends AppCompatActivity {
     private Button btnGuardar, btnCancelar;
     private TextView tvFecha;
 
-    /**
-     * Método principal que se ejecuta al crear la actividad.
-     * @param savedInstanceState Estado previamente guardado.
-     */
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        /*
-        Codigo para validar que ya se realizo el registro y que solo salganlas actividaddes que no se han realizado
-        Si ya se realizó todo diria que ya se realizó todo.
-         */
+
         setContentView(R.layout.activity_registro_sostenibilidad);
 
         // 1. Inicializa los componentes de la UI. Debe ir primero.
@@ -50,9 +44,7 @@ public class RegistroSostenibilidadActivity extends AppCompatActivity {
         configurarListeners();
     }
 
-    /**
-     * Vincula las vistas del layout XML con las variables de la clase.
-     */
+
     private void inicializarComponentes() {
         tvFecha = findViewById(R.id.tvFecha);
         cbTransporte = findViewById(R.id.cbTransporte);
@@ -63,9 +55,7 @@ public class RegistroSostenibilidadActivity extends AppCompatActivity {
         btnCancelar = findViewById(R.id.btnCancelar);
     }
 
-    /**
-     * Asigna los listeners (detectores de clics) a los botones de guardar y cancelar.
-     */
+
     private void configurarListeners() {
         btnGuardar.setOnClickListener(v -> {
             ArrayList<Integer> seleccionadas = new ArrayList<>();

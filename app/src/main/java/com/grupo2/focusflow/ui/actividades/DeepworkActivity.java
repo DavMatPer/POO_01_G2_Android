@@ -136,14 +136,28 @@ public class DeepworkActivity extends AppCompatActivity {
         btnFinalizar.setOnClickListener(v -> showConfirmationDialog());
 
         // Listeners para seleccionar el tiempo inicial
-        btn45.setOnClickListener(v -> selectTime(1));
-        btn60.setOnClickListener(v -> selectTime(2));
-        btn90.setOnClickListener(v -> selectTime(3));
-
+        btn45.setOnClickListener(v -> {
+            selectTime(1);
+            cambiarColoresSeleccionTiempo(btn45);
+        });
+        btn60.setOnClickListener(v -> {
+            selectTime(2);
+            cambiarColoresSeleccionTiempo(btn60);
+        });
+        btn90.setOnClickListener(v -> {
+            selectTime(3);
+            cambiarColoresSeleccionTiempo(btn90);
+        });
         // Listeners para añadir tiempo mientras el temporizador corre
-        btnAdd1.setOnClickListener(v -> addTime(TimeUnit.MINUTES.toMillis(1)));
-        btnAdd5.setOnClickListener(v -> addTime(TimeUnit.MINUTES.toMillis(5)));
-        btnAdd10.setOnClickListener(v -> addTime(TimeUnit.MINUTES.toMillis(10)));
+        btnAdd1.setOnClickListener(v -> {
+            addTime(TimeUnit.MINUTES.toMillis(1));
+        });
+        btnAdd5.setOnClickListener(v -> {
+            addTime(TimeUnit.MINUTES.toMillis(5));
+        });
+        btnAdd10.setOnClickListener(v -> {
+            addTime(TimeUnit.MINUTES.toMillis(10));
+        });
     }
 
     /**
@@ -397,6 +411,30 @@ public class DeepworkActivity extends AppCompatActivity {
         }
     }
 
+    private void cambiarColoresSeleccionTiempo(Button btnNo) {
+        int indice;
+        Button[] buttonsSeleccion = {btn45,btn60,btn90};
+        // buscar el indice del boton
+        for (Button button : buttonsSeleccion) {
+            if (btnNo.equals(button)) {
+                cambiarColorBotonCelesteOscuro(button);
+                button.setTextColor(getColor(R.color.white));
+            } else {
+                cambiarColorBotonCeleste(button);
+                button.setTextColor(getColor(R.color.azulAñadirActividad));
+            }
+        }
+    }
+
+
+    private void cambiarColorBotonCeleste(Button button) {
+        button.setBackgroundColor(getColor(R.color.celeste));
+    }
+
+
+    private void cambiarColorBotonCelesteOscuro(Button button) {
+        button.setBackgroundColor(getColor(R.color.celeste_oscuro));
+    }
     /**
      * Se llama cuando la actividad está a punto de ser detenida.
      * Es crucial para pausar el temporizador y evitar fugas de memoria.

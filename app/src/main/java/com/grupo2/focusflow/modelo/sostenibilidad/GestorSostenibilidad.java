@@ -40,11 +40,7 @@ public class GestorSostenibilidad {
 
 
 
-    /**
-     * Guarda la lista de registros en el almacenamiento interno del dispositivo.
-     * @param context El contexto de la aplicación.
-     * @param lista La lista de registros a guardar.
-     */
+
     public static void guardarRegistros(Context context, ArrayList<RegistroDiario> lista) {
         try (ObjectOutputStream oos = new ObjectOutputStream(context.openFileOutput(ARCHIVO_SER, Context.MODE_PRIVATE))) {
             oos.writeObject(lista);
@@ -55,12 +51,8 @@ public class GestorSostenibilidad {
     }
 
     // Cargamos la lista completa
-    /**
-     * Carga la lista de registros desde el almacenamiento interno.
-     * @param context El contexto de la aplicación.
-     * @return Una lista de registros. Si el archivo no existe, devuelve una lista vacía.
-     */
-    @SuppressWarnings("unchecked")
+
+    //'unchecked'/
     public static ArrayList<RegistroDiario> cargarRegistros(Context context) {
         ArrayList<RegistroDiario> lista = new ArrayList<>();
         File file = new File(context.getFilesDir(), ARCHIVO_SER);
@@ -74,7 +66,7 @@ public class GestorSostenibilidad {
                 }
             } catch (IOException | ClassNotFoundException e) {
                 e.printStackTrace();
-                e.printStackTrace(); // Manejar el error apropiadamente
+                e.printStackTrace();
             }
         }
         return lista;

@@ -19,6 +19,7 @@ import com.grupo2.focusflow.modelo.sostenibilidad.enums.Acciones;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Locale;
 
 public class SostenibilidadActivity extends AppCompatActivity {
@@ -78,7 +79,9 @@ public class SostenibilidadActivity extends AppCompatActivity {
         registros = GestorSostenibilidad.cargarRegistros(this);
         if (registros.isEmpty()) {
             karma = new NivelKarma();
+
             registros = new ArrayList<>();
+            inicializarDatosPrueba();
         } else {
             // Recupera el karma del último registro para mantener el nivel.
             karma = registros.get(registros.size() - 1).getKarma();
@@ -94,6 +97,20 @@ public class SostenibilidadActivity extends AppCompatActivity {
         });
 
         btnBack.setOnClickListener(v -> finish());
+    }
+
+    public void inicializarDatosPrueba() {
+        RegistroDiario r1 = new RegistroDiario(LocalDate.of(2025, 1, 17), karma);
+        r1.seleccionarAcciones(new ArrayList<>(Arrays.asList(1,2)));
+        r1.calcularPuntos();
+        registros.add(r1);
+
+        RegistroDiario r2 = new RegistroDiario(LocalDate.of(2025, 1, 18), karma);
+        r2.seleccionarAcciones(new ArrayList<>(Arrays.asList(1,3)));
+        r2.calcularPuntos();
+        registros.add(r2);
+
+
     }
 
     /**
@@ -141,7 +158,7 @@ public class SostenibilidadActivity extends AppCompatActivity {
             }
         }
 
-        // Actualiza la UI con los datos calculados.
+
         llenarTabla(conteoAcciones);
         llenarAnalisis(diasConAlMenosUnaAccion, diasConTodasLasAcciones);
     }
