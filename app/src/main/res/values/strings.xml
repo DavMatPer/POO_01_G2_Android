@@ -14,4 +14,10 @@
         <item>Media</item>
         <item>Alta</item>
     </string-array>
+    
+    <string-array name="ordernar_actividades">
+        <item>ID</item>
+        <item>Fecha</item>
+        <item>Avance</item>
+    </string-array>
 </resources>

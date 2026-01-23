@@ -4,8 +4,6 @@ package com.grupo2.focusflow.modelo.gestoractividad;
 
 import android.content.Context;
 
-import androidx.annotation.NonNull;
-
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Academico;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Personal;
@@ -15,7 +13,9 @@ import com.grupo2.focusflow.modelo.gestoractividad.actividad.enums.TipoActividad
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.sesion.SesionTrabajo;
 
 import java.io.*;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 
 /**
@@ -24,7 +24,7 @@ import java.util.ArrayList;
 public class GestorActividades {
     private static GestorActividades instancia; // instancia en cada pantalla
     private ArrayList<Actividad> listaActividades;
-    private static final String FILE_NAME = "actividades_pendientes.dat";
+    private static final String FILE_NAME = "actividades_pendientes_v2.dat";
 
     public GestorActividades(Context context) {
         this.listaActividades = new ArrayList<>();
@@ -110,16 +110,16 @@ public class GestorActividades {
             Actividad.setUltimoId(maxId);
         }
     }
-    /*
-    public void registrarEnfoque(Academico act, SesionTrabajo sesion, Context context) {
-        act.registrarSesion(sesion); // Agrega al historial de la actividad
 
-        // El avance se recalcula: P = (Tiempo Trabajado / Tiempo Estimado) * 100
-        actualizarProgresoAutomatico(act);
-
-        guardarCambios(context);
+    public void eliminarActividadesCaducadas(Context context) {
+        LocalDate hoy = LocalDate.now();
+        boolean cambiosRealizados = listaActividades.removeIf(actividad ->
+                actividad.getFechaLimite() != null && actividad.getFechaLimite().isBefore(hoy)
+        );
+        if (cambiosRealizados) {
+            guardarCambios(context);
+        }
     }
-    */
 
     public void actualizarEstadoActividad(Actividad act, Estado nuevoEstado, Context context) {
         act.setEstado(nuevoEstado);
@@ -138,6 +138,7 @@ public class GestorActividades {
         }
     }
     public ArrayList<Actividad> getListaActividades(Context context) {
+        eliminarActividadesCaducadas(context);
         return listaActividades;
     }
 
@@ -146,61 +147,57 @@ public class GestorActividades {
      * @param context El contexto de la aplicación necesario para la persistencia.
      */
     public void cargarDatosRequeridos(Context context) {
-        // 1. Actividad Personal: Cita médica para el 20 de enero
-        Personal citaMedica = new Personal(
-                "Cita Médica",
-                Prioridad.ALTA,
-                LocalDate.of(2025, 1, 20),
-                60,
-                "Consulta general de salud",
-                "Clínica Kennedy"
-        );
-        registrarActividad(citaMedica, context);
+        LocalDate proximoDomingo = LocalDate.now().with(TemporalAdjusters.next(DayOfWeek.SUNDAY));
 
-        // 2. Actividad Académica: Proyecto (70% avance, 30 Nov)
+        // 1. Proyecto de Investigación
         Academico proyecto = new Academico(
-                "Programación Orientada a Objetos",
+                "Metodología de la Investigación",
                 TipoActividad.PROYECTO,
-                "Desarrollo App FocusFlow",
+                "Proyecto de Investigación",
                 Prioridad.ALTA,
-                LocalDate.of(2024, 11, 30),
-                120,
-                "Siuuu", // Avance requerido del 70%
+                proximoDomingo,
+                200,
                 "Fase final del proyecto grupal"
         );
-        proyecto.setAvance(70);
-
-        // Requisito: Uso de Pomodoro en dos días distintos
-        proyecto.registrarSesion(new SesionTrabajo(LocalDate.of(2024, 11, 28), "Pomodoro", 25));
-        proyecto.registrarSesion(new SesionTrabajo(LocalDate.of(2024, 11, 29), "Pomodoro", 25));
-
+        proyecto.registrarSesion(new SesionTrabajo(LocalDate.now().minusDays(1), "Pomodoro", 40));
+        proyecto.registrarSesion(new SesionTrabajo(LocalDate.now(), "Deep Work", 40));
         registrarActividad(proyecto, context);
 
-        // 3. Actividad Académica: Tarea para el 19 de enero
-        Academico tarea = new Academico(
-                "Base de Datos",
-                TipoActividad.TAREA,
-                "Diagrama Entidad-Relación",
-                Prioridad.MEDIA,
-                LocalDate.of(2025, 1, 19),
-                90,
-                "",
-                "Realizar el diagrama para el caso de estudio"
-        );
-        registrarActividad(tarea, context);
-
-        // 4. Actividad Académica: Examen para el 23 de enero
+        // 2. Estudiar para Examen Parcial
         Academico examen = new Academico(
-                "Estructuras de Datos",
+                "Todas",
                 TipoActividad.EXAMEN,
-                "Segundo Parcial",
-                Prioridad.ALTA,
-                LocalDate.of(2025, 1, 23),
-                120,
-                "",
-                "Estudiar grafos y árboles"
+                "Estudiar para Examen Parcial",
+                Prioridad.MEDIA,
+                proximoDomingo,
+                180,
+                "Estudiar para el segundo parcial"
         );
         registrarActividad(examen, context);
+
+        // 3. Leer capítulo 5
+        Academico tarea = new Academico(
+                "Lectura Comprensiva",
+                TipoActividad.TAREA,
+                "Leer capítulo 5",
+                Prioridad.BAJA,
+                proximoDomingo,
+                100,
+                "Leer el capítulo 5 del libro de texto"
+        );
+        tarea.registrarSesion(new SesionTrabajo(LocalDate.now(), "Pomodoro", 70));
+        registrarActividad(tarea, context);
+
+        // 4. Cita odontológica
+        Personal cita = new Personal(
+                "Cita odontológica",
+                Prioridad.BAJA,
+                proximoDomingo,
+                60,
+                "Revisión dental anual",
+                "Edificio Solaris"
+        );
+        registrarActividad(cita, context);
     }
 
     /**

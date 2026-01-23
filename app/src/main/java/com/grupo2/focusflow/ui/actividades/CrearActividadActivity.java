@@ -119,13 +119,19 @@ public class CrearActividadActivity extends AppCompatActivity {
 
     private void configurarDatePicker() {
         etFecha.setOnClickListener(v -> {
-            Calendar c = Calendar.getInstance();
-            new DatePickerDialog(this, (view, year, month, day) -> {
+            final Calendar c = Calendar.getInstance();
+            DatePickerDialog datePickerDialog = new DatePickerDialog(this, (view, year, month, day) -> {
                 fechaSeleccionada = LocalDate.of(year, month + 1, day);
                 etFecha.setText(fechaSeleccionada.format(DateTimeFormatter.ofPattern("MM/dd/yyyy")));
-            }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+            }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH));
+
+            // Deshabilita las fechas anteriores al día actual
+            datePickerDialog.getDatePicker().setMinDate(c.getTimeInMillis());
+
+            datePickerDialog.show();
         });
     }
+
 
     private void procesarGuardado() {
         if (!validarCampos()) return;
@@ -154,10 +160,37 @@ public class CrearActividadActivity extends AppCompatActivity {
     }
 
     private boolean validarCampos() {
-        if (etNombre.getText().toString().isEmpty() || fechaSeleccionada == null) {
-            Toast.makeText(this, "Nombre y Fecha son obligatorios", Toast.LENGTH_SHORT).show();
+        if (etNombre.getText().toString().trim().isEmpty()) {
+            Toast.makeText(this, "El nombre de la actividad es obligatorio.", Toast.LENGTH_SHORT).show();
             return false;
         }
+        if (fechaSeleccionada == null) {
+            Toast.makeText(this, "Debe seleccionar una fecha.", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (fechaSeleccionada.isBefore(LocalDate.now())) {
+            Toast.makeText(this, "La fecha no puede ser anterior al día de hoy.", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        if (etTiempoEstimado.getText().toString().trim().isEmpty()) {
+            Toast.makeText(this, "El tiempo estimado es obligatorio.", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        try {
+            Integer.parseInt(etTiempoEstimado.getText().toString());
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "El tiempo estimado debe ser un número entero.", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        String categoria = spinnerCategoria.getSelectedItem().toString();
+        if (categoria.equalsIgnoreCase("Académica")) {
+            if (etAsignatura.getText().toString().trim().isEmpty()) {
+                Toast.makeText(this, "El nombre de la asignatura es obligatorio.", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+        }
+
         return true;
     }
 }

@@ -2,7 +2,11 @@ package com.grupo2.focusflow.ui.actividades;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -18,12 +22,16 @@ import com.grupo2.focusflow.R;
 import com.grupo2.focusflow.controlador.ActividadAdapter;
 import com.grupo2.focusflow.modelo.gestoractividad.GestorActividades;
 import com.grupo2.focusflow.modelo.gestoractividad.actividad.Actividad;
+import com.grupo2.focusflow.modelo.gestoractividad.actividad.ActividadComparators;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class GestionActividadesActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
+    private Spinner spinner;
     private ActividadAdapter adapter;
     private GestorActividades gestor;
     private ActivityResultLauncher<Intent> crearActividadLauncher;
@@ -84,6 +92,25 @@ public class GestionActividadesActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        spinner = findViewById(R.id.spinnerOrden);
+        ArrayAdapter<CharSequence> adapterSpinner = ArrayAdapter.createFromResource(this,
+                R.array.ordernar_actividades, android.R.layout.simple_spinner_item);
+        adapterSpinner.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapterSpinner);
+
+        // configurar organización
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                ordenarLista();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // No hacer nada
+            }
+        });
     }
 
     @Override
@@ -100,7 +127,16 @@ public class GestionActividadesActivity extends AppCompatActivity {
         // 3. Añade los nuevos datos a esa misma lista
         listaActividadesParaAdapter.addAll(datosDesdeGestor);
 
-        // 4. Notifica al adaptador que los datos han cambiado
-        adapter.notifyDataSetChanged();
+        // 4. Ordena la lista según el criterio actual del spinner
+        ordenarLista();
+    }
+
+    private void ordenarLista() {
+        if (spinner != null && listaActividadesParaAdapter != null && !listaActividadesParaAdapter.isEmpty()) {
+            String criterio = spinner.getSelectedItem().toString();
+            Comparator<Actividad> comparator = ActividadComparators.getComparator(criterio);
+            Collections.sort(listaActividadesParaAdapter, comparator);
+            adapter.notifyDataSetChanged();
+        }
     }
 }
